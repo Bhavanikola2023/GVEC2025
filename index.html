@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompting for HR Professionals - Resource Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #1e3a8a;
+            --lighter-blue: #3b82f6;
+            --light-blue: #3b82f6;
+            --burnt-orange: #ea580c;
+            --mustard-yellow: #eab308;
+            --rust-red: #dc2626;
+            --gold-star: #fbbf24;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--lighter-blue) 100%);
+        }
+        
+        .text-primary {
+            color: var(--deep-blue);
+        }
+          
+        .text-deep-blue { color: var(--deep-blue); }
+        .text-light-blue { color: var(--light-blue); }
+        .text-burnt-orange { color: var(--burnt-orange); }
+        .text-mustard-yellow { color: var(--mustard-yellow); }
+        .text-rust-red { color: var(--rust-red); }
+        
+        .bg-deep-blue { background-color: var(--deep-blue); }
+        .bg-light-blue { background-color: var(--light-blue); }
+        .bg-burnt-orange { background-color: var(--burnt-orange); }
+        .bg-mustard-yellow { background-color: var(--mustard-yellow); }
+        .bg-rust-red { background-color: var(--rust-red); }
+        
+        .border-deep-blue { border-color: var(--deep-blue); }
+        .border-light-blue { border-color: var(--light-blue); }
+        .border-burnt-orange { border-color: var(--burnt-orange); }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .code-block {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
+        }
+        
+        .text-accent {
+            color: var(--lighter-blue);
+        }
+        
+        .text-orange {
+            color: var(--burnt-orange);
+        }
+        
+        .text-yellow {
+            color: var(--mustard-yellow);
+        }
+        
+        .text-rust {
+            color: var(--rust-red);
+        }
+        
+        .bg-primary {
+            background-color: var(--deep-blue);
+        }
+        
+        .bg-accent {
+            background-color: var(--lighter-blue);
+        }
+        
+        .bg-orange {
+            background-color: var(--burnt-orange);
+        }
+        
+        .bg-yellow {
+            background-color: var(--mustard-yellow);
+        }
+        
+        .bg-rust {
+            background-color: var(--rust-red);
+        }
+        
+        .border-primary {
+            border-color: var(--deep-blue);
+        }
+        
+        .border-orange {
+            border-color: var(--burnt-orange);
+        }
+        
+        .genius-card {
+            background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+            border-left: 4px solid var(--burnt-orange);
+            transition: all 0.3s ease;
+        }
+        
+        .genius-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .prompt-example {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .prompt-example:hover {
+            border-color: var(--burnt-orange);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.1);
+        }
+        
+        .tool-link {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tool-link:hover {
+            border-color: var(--burnt-orange);
+            background-color: rgba(234, 88, 12, 0.05);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .star-icon {
+            color: var(--gold-star);
+        }
+        
+        @media print {
+            body { font-size: 12px; }
+            .no-print { display: none; }
+            * { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Hero Header Section -->
+    <header class="hero-gradient text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    <span class="text-accent">AI PROMPTING</span> 
+                    <span class="text-rust">for HR</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-2">
+                    PROFESSIONAL <i class="fas fa-star star-icon"></i> RESOURCE HUB
+                </h2>
+                <div class="bg-white bg-opacity-20 rounded-lg p-6 max-w-3xl mx-auto">
+                    <h3 class="text-2xl font-semibold mb-2">Comprehensive AI Resource Center</h3>
+                    <p class="text-lg opacity-90">All your prompting resources in one place!</p>
+                    <p class="text-sm mt-2 opacity-75">Presented by Bhavani Kola, EclaTech Solutions</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick-Start Prompting Guide -->
+    <section class="py-12 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in stagger-1">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                    <i class="fas fa-rocket text-orange mr-3"></i>
+                    Quick-Start Prompting Guide
+                </h2>
+                <div class="grid md:grid-cols-5 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-primary">
+                        <h3 class="font-semibold text-primary text-lg mb-2">1. Task</h3>
+                        <p class="text-sm">Define what you want the AI to accomplish</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-accent">
+                        <h3 class="font-semibold text-accent text-lg mb-2">2. Persona</h3>
+                        <p class="text-sm">Specify the role or expertise level</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-orange">
+                        <h3 class="font-semibold text-orange text-lg mb-2">3. Context</h3>
+                        <p class="text-sm">Provide background information and constraints</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-yellow">
+                        <h3 class="font-semibold text-yellow text-lg mb-2">4. Format</h3>
+                        <p class="text-sm">Specify the desired output structure</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-rust">
+                        <h3 class="font-semibold text-rust text-lg mb-2">5. Output</h3>
+                        <p class="text-sm">Detail specific requirements and constraints</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompting Paradigms Overview -->
+    <section class="py-12 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in stagger-2">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                    <i class="fas fa-brain text-orange mr-3"></i>
+                    Prompting Paradigms Overview
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-primary text-lg mb-2">Zero-Shot</h3>
+                        <p class="text-sm">Ask the AI to perform a task without providing any examples or prior context.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-accent text-lg mb-2">One-Shot</h3>
+                        <p class="text-sm">Provide a single example to guide the AI's understanding and response pattern.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-orange text-lg mb-2">Few-Shot</h3>
+                        <p class="text-sm">Give multiple examples to establish a clear pattern for the AI to follow.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-yellow text-lg mb-2">Chain-of-Thought</h3>
+                        <p class="text-sm">Encourage step-by-step reasoning by asking the AI to show its thinking process.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-rust text-lg mb-2">Tree-of-Thought</h3>
+                        <p class="text-sm">Explore multiple reasoning paths simultaneously to find the best solution approach.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border">
+                        <h3 class="font-semibold text-primary text-lg mb-2">Role-Prompting</h3>
+                        <p class="text-sm">Assign a specific professional role or expertise to shape the AI's response style.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Genius Mode Phrases -->
+    <section class="py-12 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in stagger-3">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                    <i class="fas fa-magic text-orange mr-3"></i>
+                    "Genius Mode" - Power Phrases for Enhanced Results
+                </h2>
+                <div class="grid md:grid-cols-1 gap-6 max-w-4xl mx-auto">
+                    <div class="genius-card p-6 rounded-lg">
+                        <div class="flex items-start">
+                            <div class="bg-orange text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 mb-2">CLARIFYING QUESTIONS</p>
+                                <p class="font-medium">"Design a comprehensive employee engagement survey for a 450-person cooperative; <span class="text-orange font-semibold">ask me all the questions until you're 95% confident you can complete the task successfully.</span>"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="genius-card p-6 rounded-lg">
+                        <div class="flex items-start">
+                            <div class="bg-accent text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 mb-2">EXPERT PERSPECTIVE</p>
+                                <p class="font-medium">"Analyze our remote work policy for potential compliance issues and employee equity concerns; <span class="text-accent font-semibold">what would the top 0.1% HR experts in this field think?</span>"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="genius-card p-6 rounded-lg">
+                        <div class="flex items-start">
+                            <div class="bg-rust text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 mb-2">REFRAMING PERSPECTIVE</p>
+                                <p class="font-medium">"Draft a retention strategy for mid-tenure employees showing declining engagement scores; <span class="text-rust font-semibold">reframe this in a way that challenges how I see the problem.</span>"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-World Prompt Examples Library -->
+    <section class="py-12 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in stagger-4">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                    <i class="fas fa-code text-orange mr-3"></i>
+                    Real-World Prompt Examples Library
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Example 1: Job Description Creation -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-orange text-lg mb-3">
+                            <i class="fas fa-file-alt mr-2"></i>
+                            Job Description Creation
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Create comprehensive, compliant job descriptions that attract quality candidates.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Create a comprehensive job description for a Talent Acquisition Specialist at a 450-employee electric cooperative. Include: position summary, essential duties (relationship building, creative sourcing, consultative approach), qualifications (required and preferred), and a brief statement about cooperative values and community focus.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Save 60% of job description development time, improve quality and compliance</p>
+                    </div>
+
+                    <!-- Example 2: Interview Questions -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-rust text-lg mb-3">
+                            <i class="fas fa-comments mr-2"></i>
+                            Behavioral Interview Questions
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Generate effective STAR-format questions that assess competencies fairly.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Create 8 behavioral interview questions for a Customer Service Supervisor position. Assess: team leadership, conflict resolution, performance management, and coaching. Use STAR format, focus on past behavior, include a note about what positive answers demonstrate, and ensure legal compliance.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Ensure consistent, fair candidate evaluation across multiple interviewers</p>
+                    </div>
+
+                    <!-- Example 3: Performance Review Forms -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-accent text-lg mb-3">
+                            <i class="fas fa-clipboard-check mr-2"></i>
+                            Performance Review Framework
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Design balanced review forms that assess results and behaviors.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Create an annual performance review form for non-supervisory employees assessing: job-specific goals (40%), quality of work (20%), productivity (15%), and cooperative values alignment including integrity, service orientation, and teamwork. Use 5-point scale with behavioral anchors. Include self-assessment section and development planning.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Standardize evaluations, promote meaningful manager-employee dialogue</p>
+                    </div>
+
+                    <!-- Example 4: Policy Development -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-yellow text-lg mb-3">
+                            <i class="fas fa-file-contract mr-2"></i>
+                            HR Policy Drafting
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Create comprehensive, legally compliant HR policies efficiently.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Draft a Paid Parental Leave policy for a 450-employee cooperative. Provide 6 weeks paid leave (100% pay) for birth, adoption, or foster placement. Requires 12+ months tenure. Can combine with FMLA. Include: purpose, eligibility, leave amount, notification requirements, usage guidelines, and coordination with other leave. Connect to cooperative family-friendly values.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Reduce policy development time by 70%, ensure consistency and compliance</p>
+                    </div>
+
+                    <!-- Example 5: Employee Survey Analysis -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-primary text-lg mb-3">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Survey Analysis & Action Planning
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Analyze employee feedback to identify themes and develop action plans.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Walk me through analyzing annual engagement survey results showing declining "career development" scores (3.2/5.0 down from 3.8). We have 180 open-ended comments. Explain how to: organize comments to identify patterns, distinguish symptoms from root causes, cross-reference with demographics, identify quick wins vs. systemic changes, and develop actionable recommendations within budget constraints.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Transform survey data into strategic initiatives, save 20+ hours of analysis time</p>
+                    </div>
+
+                    <!-- Example 6: Candidate Screening -->
+                    <div class="prompt-example p-6">
+                        <h3 class="font-semibold text-orange text-lg mb-3">
+                            <i class="fas fa-user-check mr-2"></i>
+                            Resume Screening & Assessment
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3"><strong>Purpose:</strong> Efficiently screen candidates while maintaining quality and reducing bias.</p>
+                        <div class="bg-gray-800 text-green-400 p-4 rounded text-sm font-mono overflow-x-auto">
+                            <p class="text-yellow-300 mb-2">// Prompt:</p>
+                            <p class="whitespace-pre-wrap">Analyze this resume for our Network Engineer position. Required: Bachelor's in Computer Science (or equivalent), 3+ years network engineering, Cisco certification (CCNA min), fiber optic experience, ISP operations knowledge. Preferred: CCNP, cooperative/municipal utility experience. Evaluate technical qualifications, identify gaps, note strengths, assess cultural fit indicators for member-owned cooperative valuing collaboration and community focus.</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><strong>Impact:</strong> Process applications 60% faster while improving quality of shortlists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom GPT Links -->
+    <section class="py-12 px-4 bg-white">
+        <div class="max-w-6xl mx-auto animate-fade-in">
+            <h2 class="text-3xl font-bold text-deep-blue mb-6 flex items-center justify-center">
+                <i class="fas fa-link text-burnt-orange mr-3"></i>
+                Custom GPT Resources
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <a href="https://chatgpt.com/g/g-688e77d65bf88191b0ee004c1087ba97-best-prompt-maker" target="_blank" class="bg-light-blue text-white rounded-lg p-6 text-center hover-lift block transition-all duration-300">
+                    <i class="fas fa-magic text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Prompt Enhancer GPT</h3>
+                    <p class="text-blue-100">Optimize your prompts for better results</p>
+                    <i class="fas fa-external-link-alt mt-3"></i>
+                </a>
+                <a href="https://chatgpt.com/g/g-688e7e7d513481919539defe0135bb83-excel-ai-side-kick" target="_blank" class="bg-mustard-yellow text-white rounded-lg p-6 text-center hover-lift block transition-all duration-300">
+                    <i class="fas fa-table text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Excel Helper GPT</h3>
+                    <p class="text-yellow-100">Streamline data analysis and reporting</p>
+                    <i class="fas fa-external-link-alt mt-3"></i>
+                </a>
+                <a href="https://chatgpt.com/g/g-689131998e58819182e75a3eb97a4b4f-image-prompt-gpt" target="_blank" class="bg-burnt-orange text-white rounded-lg p-6 text-center hover-lift block transition-all duration-300">
+                    <i class="fas fa-image text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Image Prompt GPT</h3>
+                    <p class="text-orange-100">Generate visual content prompts</p>
+                    <i class="fas fa-external-link-alt mt-3"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Resource Hub -->
+    <section class="py-12 px-4 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                <i class="fas fa-database text-orange mr-3"></i>
+                Complete Resource Hub
+            </h2>
+            <p class="text-lg text-gray-600 mb-8 text-center max-w-3xl mx-auto">
+                Explore our comprehensive collection of AI prompts, templates, and resources designed specifically for HR professionals. Access hundreds of ready-to-use prompts, implementation guides, hands-on exercises, and best practices.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <a href="https://pickle-silverfish-428.notion.site/GVEC-Prompting-Guide-2bd1975b5294808f9bc3e6ef6ae39737" target="_blank" class="bg-white p-6 rounded-lg shadow-sm border-2 border-gray-200 hover:border-orange hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-book text-2xl text-orange mr-3"></i>
+                        <h3 class="text-xl font-bold text-primary">GVEC Prompting Guide</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Complete prompt engineering guide with 7 HR roles, 5 complexity levels, and 35 professional examples.</p>
+                    <div class="flex items-center text-orange font-medium">
+                        <span>Explore Guide</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+
+                <a href="https://pickle-silverfish-428.notion.site/GVEC-HANDS-ON-EXERCISES-2bd1975b529480e89317d723551387ac?pvs=73" target="_blank" class="bg-white p-6 rounded-lg shadow-sm border-2 border-gray-200 hover:border-accent hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-dumbbell text-2xl text-accent mr-3"></i>
+                        <h3 class="text-xl font-bold text-primary">GVEC Hands-On Exercises</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">12 practical exercises covering job descriptions, interview questions, feedback forms, and policy drafting.</p>
+                    <div class="flex items-center text-accent font-medium">
+                        <span>Start Practicing</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+
+                <a href="https://bhavanikola2023.github.io/gvec/" target="_blank" class="bg-white p-6 rounded-lg shadow-sm border-2 border-gray-200 hover:border-rust hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-robot text-2xl text-rust mr-3"></i>
+                        <h3 class="text-xl font-bold text-primary">Various AI Platform Prompts</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Platform-specific prompt examples and best practices for ChatGPT, Claude, Gemini, and more.</p>
+                    <div class="flex items-center text-rust font-medium">
+                        <span>View Prompts</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+
+                <a href="https://bhavanikola2023.github.io/Copilot-Resources/" target="_blank" class="bg-white p-6 rounded-lg shadow-sm border-2 border-gray-200 hover:border-yellow hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="fab fa-microsoft text-2xl text-yellow mr-3"></i>
+                        <h3 class="text-xl font-bold text-primary">Copilot Resources Guide</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Comprehensive guide to Microsoft Copilot features, prompts, and integration strategies for HR workflows.</p>
+                    <div class="flex items-center text-yellow font-medium">
+                        <span>Learn Copilot</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+
+                <a href="https://bhavanikola2023.github.io/Building-an-agent-/" target="_blank" class="bg-white p-6 rounded-lg shadow-sm border-2 border-gray-200 hover:border-primary hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-cogs text-2xl text-primary mr-3"></i>
+                        <h3 class="text-xl font-bold text-primary">How to Build a Copilot Agent</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Step-by-step tutorial for creating custom Copilot agents tailored to your HR department's specific needs.</p>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>Build Agent</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Toolbox Section -->
+    <section class="py-12 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                <i class="fas fa-toolbox text-orange mr-3"></i>
+                Essential AI Toolbox
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <a href="https://chat.openai.com" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-comments text-2xl text-green-600 mb-2"></i>
+                    <div class="font-medium">ChatGPT</div>
+                </a>
+                <a href="https://claude.ai" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-brain text-2xl text-purple-600 mb-2"></i>
+                    <div class="font-medium">Claude.ai</div>
+                </a>
+                <a href="https://perplexity.ai" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-search text-2xl text-blue-600 mb-2"></i>
+                    <div class="font-medium">Perplexity</div>
+                </a>
+                <a href="https://gemini.google.com" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fab fa-google text-2xl text-red-600 mb-2"></i>
+                    <div class="font-medium">Google Gemini</div>
+                </a>
+                <a href="https://genspark.ai" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-star text-2xl text-yellow-500 mb-2"></i>
+                    <div class="font-medium">GenSpark</div>
+                </a>
+                <a href="https://notebooklm.google.com" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-book text-2xl text-indigo-600 mb-2"></i>
+                    <div class="font-medium">NotebookLM</div>
+                </a>
+                <a href="https://napkin.ai" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-chart-bar text-2xl text-teal-600 mb-2"></i>
+                    <div class="font-medium">Napkin.ai</div>
+                </a>
+                <a href="https://suno.ai" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-music text-2xl text-pink-600 mb-2"></i>
+                    <div class="font-medium">Suno AI</div>
+                </a>
+                <a href="https://gamma.app" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-chalkboard text-2xl text-yellow-600 mb-2"></i>
+                    <div class="font-medium">Gamma</div>
+                </a>
+                <a href="https://slidesgpt.com/" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-check text-2xl text-green-500 mb-2"></i>
+                    <div class="font-medium">SlideGPT</div>
+                </a>
+                <a href="https://theresanaiforthat.com/" target="_blank" class="tool-link p-4 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all duration-300">
+                    <i class="fas fa-tools text-2xl text-gray-600 mb-2"></i>
+                    <div class="font-medium">AI For That</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Metrics -->
+    <section class="py-12 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+                <i class="fas fa-chart-line text-orange mr-3"></i>
+                Expected Success Metrics
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <div class="text-3xl font-bold text-orange mb-2">60%</div>
+                    <p class="text-sm text-gray-600">Reduction in job description development time</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <div class="text-3xl font-bold text-accent mb-2">70%</div>
+                    <p class="text-sm text-gray-600">Faster policy drafting and revision cycles</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <div class="text-3xl font-bold text-rust mb-2">50%</div>
+                    <p class="text-sm text-gray-600">Improvement in candidate screening efficiency</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <div class="text-3xl font-bold text-yellow mb-2">75%</div>
+                    <p class="text-sm text-gray-600">Reduction in training material preparation time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4">Thank you, Bhavani Kola</h3>
+                <p class="text-lg mb-2">CEO & Founder | EclaTech Solutions</p>
+                <p class="text-sm opacity-90 mb-4">AI Education Leader | Keynote Speaker | Adaptive AI Consultant</p>
+                <p class="text-sm opacity-75 mb-6">Leading the Charge: Closing the AI Literacy Gap, One Organization at a Time</p>
+                
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://www.linkedin.com/in/bhavanikola/" target="_blank" class="bg-accent hover:bg-blue-600 px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center">
+                        <i class="fab fa-linkedin mr-2"></i>
+                        Connect on LinkedIn for AI Updates
+                    </a>
+                    <a href="https://www.youtube.com/@BhavaniKola" target="_blank" class="bg-rust hover:bg-red-700 px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center">
+                        <i class="fab fa-youtube mr-2"></i>
+                        Follow for AI Videos
+                    </a>
+                </div>
+                
+                <div class="mb-6">
+                    <a href="https://bhavanikola2023.github.io/eclatechbrochure/#home" target="_blank" class="inline-flex items-center bg-gradient-to-r from-orange to-yellow text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                        <i class="fas fa-microphone text-2xl text-white-500 mb-2"></i>
+                        Speaking Services 
+                        <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-600 pt-6">
+                <p class="text-sm opacity-75 mb-2">
+                    © 2025 ECLATECH SOLUTIONS LLC. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
